@@ -23,4 +23,11 @@ assert.throws(()=>ctx.parse('a,b\n"open,2'));
 assert.throws(()=>ctx.loadData([],'empty'));
 assert.throws(()=>ctx.loadData([{}],'bad'));
 assert.equal(vm.runInContext('data.length',ctx),0);
+// v0.2
+const records=ctx.mergeRecords([rows[0],{...rows[0],abstract:'A test.'},rows[0]]);
+assert.equal(records.length,1);assert.equal(records[0].abstract,'A test.');
+assert.equal(ctx.ris(rows).split('TY  - JOUR').length,rows.length+1);
+assert.ok(ctx.ris(records).includes('AN  - '+rows[0].pmid));
+vm.runInContext('library.set('+JSON.stringify(rows[0].pmid)+',"待精读")',ctx);
+fields.reading='待精读'; assert.equal(ctx.render(rows).rows.length,1);
 console.log("PASS MedPaper-Daily");
