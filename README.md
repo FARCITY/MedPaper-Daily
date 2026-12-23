@@ -4,6 +4,10 @@
 
 Literature digest with local extractive summarization.
 
+**v0.2**　按 PMID 合并题录，支持待精读和已读筛选，并提供 RIS 导出。 [查看更新记录](CHANGELOG.md)
+
+Deduplicate records by PMID, track reading status locally and export RIS citations.
+
 ![界面预览](preview.png)
 
 ## 开始使用
@@ -11,6 +15,14 @@ Literature digest with local extractive summarization.
 1. 下载本目录，保留文件相对位置，双击 index.html。
 2. 使用内置样例或按 example.csv 表头导入 UTF-8 CSV。调整筛选后点击「应用」。
 3. 导出结果并检查。请勿提交敏感信息或原始研究文件。
+
+## v0.2 操作示例
+
+1. 将一篇文献标为「待精读」，切换阅读状态筛选。刷新后若浏览器允许本地存储，该标记会保留。重新点击同一标记可以清除。
+2. 选择「导出 RIS 题录」保存当前筛选结果。RIS 含标题、期刊、发表年份、PMID 和链接，正式引用前请在来源核对作者、卷期和 DOI。
+3. 选择「保存 Markdown 日报」生成带阅读状态的笔记。联网检索含摘要的记录后，笔记也包含自动摘句。
+
+**处理规则**　同一 PMID 优先保留第一条含摘要的记录，否则保留首条。阅读标记仅在本浏览器保存 PMID 与状态，不会同步到其他设备。仅对当前加载的题录应用筛选。网页端自动摘句和可选 Python 本地模型功能相互独立。
 
 ## 数据与方法
 
